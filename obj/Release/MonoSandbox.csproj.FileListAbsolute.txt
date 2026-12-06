@@ -1,0 +1,8 @@
+C:\Users\owen2\Downloads\MonoReborn2\src\bin\Release\MonoSandbox.deps.json
+C:\Users\owen2\Downloads\MonoReborn2\src\bin\Release\MonoSandbox.dll
+C:\Users\owen2\Downloads\MonoReborn2\src\bin\Release\MonoSandbox.pdb
+C:\Users\owen2\Downloads\MonoReborn2\src\obj\Release\MonoSandbox.csproj.AssemblyReference.cache
+C:\Users\owen2\Downloads\MonoReborn2\src\obj\Release\MonoSandbox.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\owen2\Downloads\MonoReborn2\src\obj\Release\MonoSandbox.csproj.CoreCompileInputs.cache
+C:\Users\owen2\Downloads\MonoReborn2\src\obj\Release\MonoSandbox.dll
+C:\Users\owen2\Downloads\MonoReborn2\src\obj\Release\MonoSandbox.pdb

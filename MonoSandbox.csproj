@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>MonoSandbox</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+    <RootNamespace />
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <!-- Override on the command line: dotnet build -p:GamePath="X:\...\Gorilla Tag" -->
+    <GamePath Condition="'$(GamePath)' == ''">D:\SteamLibrary\steamapps\common\Gorilla Tag</GamePath>
+    <ManagedDir>$(GamePath)\Gorilla Tag_Data\Managed</ManagedDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="MonoSandbox.Assets.sandboxbundle" />
+    <EmbeddedResource Include="MonoSandbox.Assets.sandboxbundle" LogicalName="MonoSandbox.Assets.sandboxbundle" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="$(ManagedDir)\*.dll"
+               Exclude="$(ManagedDir)\mscorlib.dll;$(ManagedDir)\netstandard.dll;$(ManagedDir)\System*.dll;$(ManagedDir)\Mono.*.dll;$(ManagedDir)\Microsoft.*.dll"
+               Private="false" />
+    <Reference Include="$(GamePath)\BepInEx\core\BepInEx.dll" Private="false" />
+    <Reference Include="$(GamePath)\BepInEx\core\0Harmony.dll" Private="false" />
+    <Reference Include="$(GamePath)\BepInEx\plugins\lasting-utilla\Utilla.dll" Private="false" />
+  </ItemGroup>
+  <!-- Install the built mod into the game's plugins folder. -->
+  <Target Name="InstallMod" AfterTargets="Build">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(GamePath)\BepInEx\plugins\MonoSandbox" />
+  </Target>
+</Project>
